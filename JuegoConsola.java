@@ -50,6 +50,15 @@ public class JuegoConsola extends Juego implements Resumible {
 
     @Override
     public String generarResumenCompra() {
-        return "";
+        String clienteTexto = (getCliente() != null) ? getCliente().toString() : "Sin cliente";
+        String compatibilidadTexto = compa ? "Sí" : "No";
+
+        return "=== RESUMEN DE COMPRA ===\n"
+                + "Código de venta: " + getCodigoVenta() + "\n"
+                + "Título: " + getTitulo() + "\n"
+                + "Tipo: " + getTipo() + "\n"
+                + "Retrocompatible: " + compatibilidadTexto + " | Cantidad: " + canTuchos + "\n"
+                + "Cliente: " + clienteTexto + "\n"
+                + "Precio final: $" + (int) calcularCosto();
     }
 }

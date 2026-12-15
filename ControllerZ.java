@@ -20,36 +20,25 @@ import javafx.scene.control.TitledPane;
 
 public class ControllerZ {
 
-    // Cliente
     @FXML private TextField txtRut;
     @FXML private TextField txtDv;
     @FXML private TextField txtNombreCliente;
     @FXML private TextField txtCorreo;
     @FXML private TextField txtTelefono;
-
-    // Juego
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigoVenta;
     @FXML private TextField txtTitulo;
     @FXML private TextField txtEstudio;
     @FXML private TextField txtAnio;
     @FXML private TextField txtTamanoGB;
-
-    // PC
     @FXML private TitledPane panePC;
     @FXML private TextField txtPlataforma;
     @FXML private TextField txtRam;
-
-    // Consola
     @FXML private TitledPane paneConsola;
     @FXML private TextField txtCantTuchos;
     @FXML private CheckBox chkCompatible;
-
-    // Controles
     @FXML private Button btnRegistrar;
     @FXML private Label lblMensaje;
-
-    // Tabla
     @FXML private TableView<Juego> tabla;
     @FXML private TableColumn<Juego, String> colCodigo;
     @FXML private TableColumn<Juego, String> colTipo;
@@ -58,7 +47,6 @@ public class ControllerZ {
     @FXML private TableColumn<Juego, String> colEstado;
     @FXML private TableColumn<Juego, String> colCosto;
 
-    // Conexión con la capa de acceso a datos (Oracle)
     private final ZonaDAO dao = new ZonaDAOIMPL();
     private final ObservableList<Juego> lista = FXCollections.observableArrayList();
     private Juego editando = null;
@@ -82,7 +70,6 @@ public class ControllerZ {
         cbTipo.setOnAction(e -> actualizarSecciones());
         actualizarSecciones();
 
-        // Carga inicial desde Oracle al abrir la aplicación
         cargarDesdeBaseDatos();
     }
 
@@ -128,7 +115,6 @@ public class ControllerZ {
                 );
             }
 
-            // Mantiene el estado si se estaba editando una venta avanzada
             while (!juego.getEstado().equals(estadoActual) && !"Entregado".equals(juego.getEstado())) {
                 juego.avanzarEstado();
             }

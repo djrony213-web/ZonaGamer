@@ -27,7 +27,7 @@
 
     <HBox spacing="16" VBox.vgrow="ALWAYS">
 
-        <!-- Formulario directo sin ScrollPane -->
+        <!-- Formulario -->
         <VBox spacing="8" prefWidth="360" minWidth="340">
             <Label text="Datos del cliente" style="-fx-font-weight: bold;"/>
             <GridPane hgap="8" vgap="5">

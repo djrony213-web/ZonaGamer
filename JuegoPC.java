@@ -67,6 +67,14 @@ public class JuegoPC extends Juego implements Resumible {
 
     @Override
     public String generarResumenCompra() {
-        return "";
+        String clienteTexto = (getCliente() != null) ? getCliente().toString() : "Sin cliente";
+
+        return "=== RESUMEN DE COMPRA ===\n"
+                + "Código de venta: " + getCodigoVenta() + "\n"
+                + "Título: " + getTitulo() + "\n"
+                + "Tipo: " + getTipo() + "\n"
+                + "Plataforma: " + plata + " | RAM mínima: " + ram + " GB\n"
+                + "Cliente: " + clienteTexto + "\n"
+                + "Precio final: $" + (int) calcularCosto();
     }
 }

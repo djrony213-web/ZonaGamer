@@ -1,20 +1,18 @@
 import com.example.zonagamer.Interface.Resumible;
 
-public class JuegoPC extends Juego implements Resumible {
+public class JuegoConsola extends Juego implements Resumible {
 
-    private static final String TIPO = "PC";
-    private static final double COSTO_BASE = 10000;
-    private static final double RECARGO_STEAM = 3000;
-    private static final double RECARGO_RAM = 4000;
+    private static final String TIPO = "CONSOLA";
+    private static final double COSTO_BASE = 20000;
+    private static final double DISCO_DES = 6000;
 
-    private String plata;
-    private int ram;
+    private boolean compa;
+    private int canTuchos;
 
-    public JuegoPC(String codigoVenta, String titulo, String estudio, int anioLanzamiento,
-                   int tamaGB, String estado, Cliente cliente, String plata, int ram) {
+    public JuegoConsola(String codigoVenta, String titulo, String estudio, int anioLanzamiento, int tamaGB, String estado, Cliente cliente, boolean compa, int canTuchos) {
         super(codigoVenta, titulo, estudio, anioLanzamiento, tamaGB, estado, cliente);
-        setPlata(plata);
-        setRam(ram);
+        setCompa(compa);
+        setCanTuchos(canTuchos);
     }
 
     @Override
@@ -24,45 +22,30 @@ public class JuegoPC extends Juego implements Resumible {
 
     @Override
     public double calcularCosto() {
-        double costo = COSTO_BASE;
-        if ("Steam".equalsIgnoreCase(plata)) {
-            costo += RECARGO_STEAM;
+        int adicionales = canTuchos - 1;
+        if (adicionales < 0) {
+            adicionales = 0;
         }
-        if (ram >= 16) {
-            costo += RECARGO_RAM;
-        }
-        return costo;
+        return COSTO_BASE + (adicionales * DISCO_DES);
     }
 
-    public String getPlata() {
-        return plata;
+    public boolean isCompa() {
+        return compa;
     }
 
-    public int getRam() {
-        return ram;
+    public int getCanTuchos() {
+        return canTuchos;
     }
 
-    public void setPlata(String plata) {
-        if (plata == null || plata.isBlank()) {
-            throw new IllegalArgumentException("La plataforma de activación es obligatoria.");
-        }
-        String limpia = plata.trim();
-        if ("Steam".equalsIgnoreCase(limpia)) {
-            this.plata = "Steam";
-        } else if ("Epic Games".equalsIgnoreCase(limpia)) {
-            this.plata = "Epic Games";
-        } else if ("GOG".equalsIgnoreCase(limpia)) {
-            this.plata = "GOG";
-        } else {
-            throw new IllegalArgumentException("Plataforma no válida (Steam, Epic Games o GOG).");
-        }
+    public void setCompa(boolean compa) {
+        this.compa = compa;
     }
 
-    public void setRam(int ram) {
-        if (ram < 2 || ram > 64) {
-            throw new IllegalArgumentException("La RAM mínima debe estar entre 2 y 64 GB.");
+    public void setCanTuchos(int canTuchos) {
+        if (canTuchos < 1) {
+            throw new IllegalArgumentException("La cantidad debe ser al menos 1.");
         }
-        this.ram = ram;
+        this.canTuchos = canTuchos;
     }
 
     @Override

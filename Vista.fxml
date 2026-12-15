@@ -1,1 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12.0" prefWidth="1120" prefHeight="640"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.zonagamer.Controller.ControllerZ">
+
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+
+    <Label text="ZonaGamer - Gestión de Ventas de Videojuegos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario directo sin ScrollPane -->
+        <VBox spacing="8" prefWidth="360" minWidth="340">
+            <Label text="Datos del cliente" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="8" vgap="5">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <TextField fx:id="txtRut" promptText="12345678" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtDv" promptText="K" prefWidth="42"/>
+                </HBox>
+
+                <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Correo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCorreo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del juego" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="8" vgap="5">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Cód. Venta" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigoVenta" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Título" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTitulo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Estudio" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEstudio" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Año" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Tamaño (GB)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTamanoGB" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <TitledPane fx:id="panePC" text="Datos de Juego PC" collapsible="true" expanded="true">
+                <GridPane hgap="8" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="95"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Plataforma" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPlataforma" promptText="Steam / Epic Games / GOG" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="RAM (GB)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRam" promptText="2 a 64" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </TitledPane>
+
+            <TitledPane fx:id="paneConsola" text="Datos de Juego Consola" collapsible="true" expanded="true">
+                <VBox spacing="5">
+                    <GridPane hgap="8" vgap="5">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="95"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Cant. Tuchos" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCantTuchos" promptText="1 a 4" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <CheckBox fx:id="chkCompatible" text="Compatible"/>
+                </VBox>
+            </TitledPane>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true" prefWidth="130" onAction="#onRegistrar"/>
+                <Button text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="170"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="140"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colCosto" text="Costo" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+
+</VBox>

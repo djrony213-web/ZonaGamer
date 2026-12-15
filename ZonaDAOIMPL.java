@@ -16,7 +16,6 @@ import java.util.List;
 
 public class ZonaDAOIMPL implements ZonaDAO {
 
-    /** Une cada juego con su tipo y con los datos del cliente asociado. */
     private static final String SQL_SELECCIONAR_TODOS =
             "SELECT j.id_juego, j.codigo_venta, t.descripcion AS tipo_descripcion, "
                     + "c.id_cliente, c.rut, c.dv, c.nombre AS nombre_cliente, c.correo, c.telefono, "
@@ -27,37 +26,30 @@ public class ZonaDAOIMPL implements ZonaDAO {
                     + "JOIN cliente c ON c.id_cliente = j.id_cliente "
                     + "ORDER BY j.id_juego";
 
-    /** Busca si el cliente ya está registrado por su RUT y DV. */
     private static final String SQL_BUSCAR_CLIENTE =
             "SELECT id_cliente FROM cliente WHERE rut = ? AND dv = ?";
 
-    /** Inserta un cliente nuevo cuando su RUT no existe en la tabla. */
     private static final String SQL_INSERTAR_CLIENTE =
             "INSERT INTO cliente (rut, dv, nombre, correo, telefono) VALUES (?, ?, ?, ?, ?)";
 
-    /** Actualiza los datos de contacto de un cliente existente. */
     private static final String SQL_ACTUALIZAR_CLIENTE =
             "UPDATE cliente SET nombre = ?, correo = ?, telefono = ? WHERE id_cliente = ?";
 
-    /** Inserta el juego usando UPPER(descripcion) = UPPER(?) para evitar problemas con 'CONSOLA' vs 'Consola'. */
     private static final String SQL_INSERTAR_JUEGO =
             "INSERT INTO juego (codigo_venta, id_tipo, id_cliente, titulo, estudio, "
                     + "anio_lanzamiento, tamano_gb, estado, ram, plata, compa, can_tuchos) "
                     + "VALUES (?, (SELECT id_tipo FROM tipo_juego WHERE UPPER(descripcion) = UPPER(?)), "
                     + "?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-    /** Actualiza el juego buscando por su codigo_venta (o por id_juego si agregas ese atributo a Juego). */
+    
     private static final String SQL_ACTUALIZAR_JUEGO =
             "UPDATE juego SET id_tipo = (SELECT id_tipo FROM tipo_juego WHERE UPPER(descripcion) = UPPER(?)), "
                     + "id_cliente = ?, titulo = ?, estudio = ?, anio_lanzamiento = ?, tamano_gb = ?, estado = ?, "
                     + "ram = ?, plata = ?, compa = ?, can_tuchos = ? "
                     + "WHERE codigo_venta = ?";
 
-    /** Elimina el juego por su código de venta, tal como lo define la interfaz ZonaDAO. */
     private static final String SQL_ELIMINAR_JUEGO =
             "DELETE FROM juego WHERE codigo_venta = ?";
 
-    // ---------------------------------------------------------------- lectura
 
     @Override
     public List<Juego> obtenerTodo() throws PersistenciaException {
@@ -99,8 +91,7 @@ public class ZonaDAOIMPL implements ZonaDAO {
                             rs.getInt("can_tuchos")
                     );
                 }
-
-                // Sincroniza el estado real desde Oracle (en caso de ser Pagado, Despachado o Entregado)
+                
                 sincronizarEstadoDesdeBD(juego, estado);
                 juegos.add(juego);
             }
@@ -109,8 +100,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
         return juegos;
     }
-
-    // ---------------------------------------------------------------- inserción
 
     @Override
     public void insertar(Juego juego) throws PersistenciaException {
@@ -142,8 +131,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
                     + " en la base de datos: " + e.getMessage(), e);
         }
     }
-
-    // ---------------------------------------------------------------- actualización
 
     @Override
     public void actualizar(Juego juego) throws PersistenciaException {
@@ -182,8 +169,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
     }
 
-    // ---------------------------------------------------------------- eliminación
-
     @Override
     public void eliminar(String codigoVenta) throws PersistenciaException {
         int filasEliminadas;
@@ -203,8 +188,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
-
     private Connection conectar() throws PersistenciaException {
         try {
             return ConexionBD.getConnection();
@@ -213,10 +196,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
     }
 
-    /**
-     * Busca el cliente por RUT y DV. Si existe, actualiza sus datos y retorna su ID.
-     * Si no existe, lo inserta en Oracle y recupera el ID generado automáticamente.
-     */
     private int obtenerORegistrarCliente(Connection con, Cliente cliente) throws SQLException {
         try (PreparedStatement psBuscar = con.prepareStatement(SQL_BUSCAR_CLIENTE)) {
             psBuscar.setString(1, cliente.getRUT());
@@ -237,7 +216,7 @@ public class ZonaDAOIMPL implements ZonaDAO {
             }
         }
 
-        // Si el cliente no existe, se inserta y se recupera su ID autogenerado
+        
         try (PreparedStatement psIns = con.prepareStatement(SQL_INSERTAR_CLIENTE, new String[]{"id_cliente"})) {
             psIns.setString(1, cliente.getRUT());
             psIns.setString(2, cliente.getDv());
@@ -254,11 +233,7 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
         throw new SQLException("No se pudo obtener el ID generado para el cliente.");
     }
-
-    /**
-     * Asigna los cuatro marcadores propios de cada tipo en el orden:
-     * ram, plata, compa, can_tuchos (cumpliendo con ck_juego_tipo_campos).
-     */
+    
     private void asignarDatosPropios(PreparedStatement ps, int posicion, Juego juego) throws SQLException {
         if (juego instanceof JuegoPC pc) {
             ps.setInt(posicion, pc.getRam());
@@ -273,10 +248,6 @@ public class ZonaDAOIMPL implements ZonaDAO {
         }
     }
 
-    /**
-     * Avanza el estado del objeto recién instanciado (que parte en "Reservado")
-     * hasta que coincida con el estado guardado en Oracle.
-     */
     private void sincronizarEstadoDesdeBD(Juego juego, String estadoBD) {
         while (!juego.getEstado().equals(estadoBD) && !"Entregado".equals(juego.getEstado())) {
             juego.avanzarEstado();
